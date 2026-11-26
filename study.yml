@@ -1,0 +1,42 @@
+# Заполните поля перед итоговой сдачей. Пути относительно корня репозитория.
+# Словарь терминов: docs/GLOSSARY.md; примеры форматов: docs/FORMATS.md.
+schema_version: 1
+stage: draft  # замените на final после выполнения исследования
+
+title: "TODO: название исследования"
+paper:
+  title: "TODO: статья"
+  url: "https://arxiv.org/abs/TODO"
+
+research:
+  hypothesis: "TODO: проверяемая гипотеза с описанием ожидаемого эффекта"
+  baseline: baseline
+  extension: experiment
+  limitations: "TODO: ограничения эксперимента"
+  findings: []
+
+models:
+  - id: "TODO_MODEL"
+    backend: "TODO: ollama / local_transformers / api"
+    version: "TODO: точная версия/тег"
+
+conditions:
+  - id: baseline
+    label: "TODO: базовое условие"
+  - id: experiment
+    label: "TODO: изменённое условие"
+
+data:
+  cases: data/cases.jsonl
+  observations: data/responses.jsonl
+  traces: data/traces.jsonl
+  source: "TODO: собственные вопросы или название использованного датасета"
+  source_url: ""  # если берёте открытый датасет — укажите URL
+  selection: "TODO: какие вопросы и как отобраны"
+
+evaluation:
+  entrypoint: experiments/evaluate.py:score
+  score_name: "TODO: описать правило оценки"
+
+site:
+  entrypoint: site/index.html  # только для проверки наличия сайта; не подключает CI-метрики
